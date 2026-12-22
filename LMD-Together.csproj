@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>LMD-Together</AssemblyName>
+    <RootNamespace>LmdTogether</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">..\..\SteamLibrary\steamapps\common\Lonely Mountains - Downhill</GameDir>
+    <MelonDir>$(GameDir)\MelonLoader</MelonDir>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <Reference Include="$(MelonDir)\net6\MelonLoader.dll" />
+    <Reference Include="$(MelonDir)\net6\0Harmony.dll" />
+    <Reference Include="$(MelonDir)\net6\Il2CppInterop.Runtime.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\Assembly-CSharp.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\Il2Cppmscorlib.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\Il2CppFMODUnity.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\Il2CppMegagon.Framework.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\Il2CppSteam.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\Il2CppRewired_Core.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\Assembly-CSharp-firstpass.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.AnimationModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.AssetBundleModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.AudioModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.CoreModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.IMGUIModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.InputLegacyModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.ParticleSystemModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.PhysicsModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.UIModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.ImageConversionModule.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.UI.dll" />
+    <Reference Include="$(MelonDir)\Il2CppAssemblies\Unity.TextMeshPro.dll" />
+    <Reference Include="$(GameDir)\UserLibs\Facepunch.Steamworks.Win64.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="src\Assets\Icons\*.png" LogicalName="Icons.%(Filename).png" />
+    <EmbeddedResource Include="LICENSE;THIRD-PARTY-NOTICES.md" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="DeployMod" AfterTargets="Build" Condition="Exists('$(GameDir)\Mods')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\Mods" />
+  </Target>
+
+</Project>
