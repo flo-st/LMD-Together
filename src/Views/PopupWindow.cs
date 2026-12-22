@@ -34,7 +34,7 @@ internal readonly record struct PopupButton(
 }
 
 internal readonly record struct PopupEntry(
-    SteamId Id,
+    SteamId? AvatarId,
     string Name,
     string Status,
     bool IsHost,

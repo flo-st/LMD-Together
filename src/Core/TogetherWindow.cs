@@ -297,7 +297,7 @@ internal sealed class TogetherWindow
         if (_lobbySearch.HasElapsed()) _lobby.FindPublicLobbies(found => _publicLobbies = found);
 
         PopupEntry[] entries = _publicLobbies.Select(found => new PopupEntry(
-                found.Id,
+                null,
                 found.Host,
                 $"{found.Riders}/{found.MaxRiders}{(found.HasPassword ? ", locked" : string.Empty)}",
                 false,

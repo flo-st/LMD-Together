@@ -322,7 +322,7 @@ internal sealed partial class PopupWindow
 
             _bar.enabled = isSelected && !entry.IsHeader;
 
-            Ui.SetActive(_avatar.Rect, !entry.IsHeader);
+            Ui.SetActive(_avatar.Rect, entry.AvatarId is not null);
             Ui.SetActive(_status, !entry.IsHeader);
 
             if (entry.IsHeader)
@@ -334,9 +334,9 @@ internal sealed partial class PopupWindow
                 return;
             }
 
-            _avatar.Show(entry.Id);
+            if (entry.AvatarId is { } id) _avatar.Show(id);
 
-            float nameX = 8f + RowAvatar + 12f;
+            float nameX = entry.AvatarId is null ? 8f : 8f + RowAvatar + 12f;
             float room = width - nameX - StatusWidth - 20f - (entry.IsHost ? CrownSize + 8f : 0f);
             _name.text = entry.Name.ToUpperInvariant();
             _name.color = isSelected ? Color.white : Ui.Orange;
